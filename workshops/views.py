@@ -14,13 +14,31 @@ from .models import Profile
 from django.contrib.auth.decorators import login_required
 from .forms import ProfileForm
 
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+
 
 # Display all workshops
+# Display all workshops with pagination
 def home(request):
+
     workshops = Workshop.objects.all().order_by('session_date')
 
+    paginator = Paginator(workshops, 5)
+
+    page_number = request.GET.get('page')
+
+    try:
+        page_obj = paginator.page(page_number)
+
+    except PageNotAnInteger:
+        page_obj = paginator.page(1)
+
+    except EmptyPage:
+        page_obj = paginator.page(paginator.num_pages)
+
     return render(request, 'workshops/home.html', {
-        'workshops': workshops
+        'page_obj': page_obj,
+        'workshops': page_obj,
     })
 
 
