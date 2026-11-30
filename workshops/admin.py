@@ -1,3 +1,22 @@
 from django.contrib import admin
+from .models import Workshop, Profile
 
-# Register your models here.
+
+@admin.register(Workshop)
+class WorkshopAdmin(admin.ModelAdmin):
+    list_display = (
+        'title',
+        'speaker_name',
+        'session_date',
+        'venue',
+        'seat_capacity'
+    )
+
+    search_fields = ('title', 'speaker_name', 'venue')
+
+    list_filter = ('session_date',)
+
+
+@admin.register(Profile)
+class ProfileAdmin(admin.ModelAdmin):
+    list_display = ('user',)
