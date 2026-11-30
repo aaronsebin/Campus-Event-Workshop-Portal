@@ -1,0 +1,92 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | CampusConnect{% endblock %}
+
+{% block content %}
+
+<section class="form-container">
+
+    <div class="form-card">
+
+        <span class="section-tag">STUDENT ACCOUNT</span>
+
+        <h1>My Profile</h1>
+
+        <div class="profile-info">
+
+            {% if profile.profile_picture %}
+
+                <img src="{{ profile.profile_picture.url }}"
+                     alt="Profile Picture"
+                     class="profile-image">
+
+            {% else %}
+
+                <div class="profile-placeholder">
+                    {{ user.username|first|upper }}
+                </div>
+
+            {% endif %}
+
+            <h3>{{ user.username }}</h3>
+
+            <p>{{ user.email }}</p>
+
+        </div>
+
+        <h3>Manage Profile Picture</h3>
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="portal-form">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label for="{{ form.profile_picture.id_for_label }}">
+                    Choose Profile Picture
+                </label>
+
+                {{ form.profile_picture }}
+
+                {% for error in form.profile_picture.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+
+                <small>
+                    Accepted formats: JPG, JPEG, PNG and WEBP.
+                    Maximum size: 2 MB.
+                </small>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Update Picture
+            </button>
+
+        </form>
+
+        {% if profile.profile_picture %}
+
+            <form method="POST"
+                  action="{% url 'profile_remove' %}"
+                  class="remove-profile-form"
+                  onsubmit="return confirm('Remove your profile picture?');">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Remove Picture
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Sign Up | CampusConnect{% endblock %}
+
+{% block content %}
+
+<section class="form-container">
+
+    <div class="form-card">
+
+        <span class="section-tag">JOIN OUR COMMUNITY</span>
+
+        <h1>Create Your Account</h1>
+
+        <p class="form-subtitle">
+            Register to explore workshops and campus events.
+        </p>
+
+        <form method="POST" class="portal-form" id="signupForm">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="form-subtitle">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
