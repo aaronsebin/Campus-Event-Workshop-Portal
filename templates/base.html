@@ -1,0 +1,93 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Campus Workshop Portal{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="{% url 'home' %}" class="logo">
+                Campus<span>Connect</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'workshop_create' %}">
+                        Create Workshop
+                    </a>
+
+                    <a href="{% url 'profile_update' %}">
+                        My Profile
+                    </a>
+
+                    <form method="POST"
+                          action="{% url 'logout' %}"
+                          class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-button">
+                            Logout
+                        </button>
+                    </form>
+
+                    <span class="username">
+                        Hi, {{ user.username }}
+                    </span>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}">Login</a>
+
+                    <a href="{% url 'signup' %}" class="nav-signup">
+                        Sign Up
+                    </a>
+
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer class="footer">
+        <p>
+            &copy; {% now "Y" %} CampusConnect.
+            Departmental Workshop & Speaker Portal.
+        </p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+</html>
