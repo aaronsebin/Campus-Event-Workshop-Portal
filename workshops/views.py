@@ -11,6 +11,9 @@ from django.contrib.auth.forms import AuthenticationForm
 from .forms import SignupForm
 from .models import Profile
 
+from django.contrib.auth.decorators import login_required
+from .forms import ProfileForm
+
 
 # Display all workshops
 def home(request):
@@ -163,3 +166,59 @@ def user_logout(request):
         )
 
     return redirect('home')
+
+# View and update profile picture
+@login_required
+def profile_update(request):
+
+    profile = get_object_or_404(Profile, user=request.user)
+
+    if request.method == 'POST':
+        form = ProfileForm(
+            request.POST,
+            request.FILES,
+            instance=profile
+        )
+
+        if form.is_valid():
+            old_picture = profile.profile_picture
+            updated_profile = form.save()
+
+            # Delete old picture when replaced
+            if old_picture and old_picture != updated_profile.profile_picture:
+                old_picture.delete(save=False)
+
+            messages.success(
+                request,
+                'Profile picture updated successfully!'
+            )
+
+            return redirect('profile_update')
+
+    else:
+        form = ProfileForm(instance=profile)
+
+    return render(request, 'workshops/profile.html', {
+        'form': form,
+        'profile': profile
+    })
+
+
+# Remove profile picture
+@login_required
+def profile_remove(request):
+
+    if request.method == 'POST':
+        profile = get_object_or_404(Profile, user=request.user)
+
+        if profile.profile_picture:
+            profile.profile_picture.delete(save=True)
+
+            messages.success(
+                request,
+                'Profile picture removed successfully!'
+            )
+        else:
+            messages.info(request, 'No profile picture to remove.')
+
+    return redirect('profile_update')
