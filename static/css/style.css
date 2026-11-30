@@ -413,3 +413,121 @@ a {
         width: 92%;
     }
 }
+
+/* WORKSHOP DETAILS */
+
+.form-container {
+    max-width: 750px;
+    margin: 60px auto;
+}
+
+.form-card {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.form-card h1 {
+    margin: 15px 0 25px;
+    font-size: 30px;
+}
+
+.form-card > p {
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.detail-description {
+    margin-top: 25px;
+}
+
+.detail-description h3 {
+    margin-bottom: 12px;
+}
+
+.detail-description p {
+    color: #64748b;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+/* FORMS */
+
+.form-subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.portal-form {
+    margin-top: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.field-error {
+    display: block;
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.form-group small {
+    color: #64748b;
+}
+
+.delete-card {
+    text-align: center;
+}
+
+.delete-warning {
+    color: #dc2626;
+    margin-top: 15px;
+}
+
+.delete-card .form-actions {
+    justify-content: center;
+}

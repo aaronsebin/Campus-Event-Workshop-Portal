@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Workshop | CampusConnect{% endblock %}
+
+{% block content %}
+
+<section class="form-container">
+
+    <div class="form-card delete-card">
+
+        <span class="section-tag">WORKSHOP MANAGEMENT</span>
+
+        <h1>Delete Workshop?</h1>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ workshop.title }}</strong>?
+        </p>
+
+        <p class="delete-warning">
+            This action cannot be undone.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-danger">
+                    Yes, Delete
+                </button>
+
+                <a href="{% url 'workshop_detail' workshop.pk %}"
+                   class="btn btn-outline">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | CampusConnect{% endblock %}
+
+{% block content %}
+
+<section class="form-container">
+
+    <div class="form-card">
+
+        <span class="section-tag">WORKSHOP MANAGEMENT</span>
+
+        <h1>{{ title }}</h1>
+
+        <p class="form-subtitle">
+            Fill in the details below to manage your workshop.
+        </p>
+
+        <form method="POST" class="portal-form" id="workshopForm">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="field-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    Save Workshop
+                </button>
+
+                <a href="{% url 'home' %}" class="btn btn-outline">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
