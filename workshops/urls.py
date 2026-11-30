@@ -20,4 +20,10 @@ urlpatterns = [
     # Delete workshop
     path('workshop/<int:pk>/delete/', views.workshop_delete,
          name='workshop_delete'),
+    
+    path('signup/', views.signup, name='signup'),
+
+    path('login/', views.user_login, name='login'),
+
+    path('logout/', views.user_logout, name='logout'),
 ]

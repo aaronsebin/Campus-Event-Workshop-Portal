@@ -6,6 +6,11 @@ from django.contrib import messages
 from .models import Workshop
 from .forms import WorkshopForm
 
+from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth.forms import AuthenticationForm
+from .forms import SignupForm
+from .models import Profile
+
 
 # Display all workshops
 def home(request):
@@ -81,3 +86,80 @@ def workshop_delete(request, pk):
     return render(request, 'workshops/workshop_confirm_delete.html', {
         'workshop': workshop
     })
+
+
+# Student Signup
+def signup(request):
+
+    if request.method == 'POST':
+        form = SignupForm(request.POST)
+
+        if form.is_valid():
+            user = form.save()
+
+            # Automatically create student profile
+            Profile.objects.create(user=user)
+
+            login(request, user)
+
+            messages.success(
+                request,
+                'Account created successfully!'
+            )
+
+            return redirect('home')
+
+    else:
+        form = SignupForm()
+
+    return render(request, 'workshops/signup.html', {
+        'form': form
+    })
+
+
+# User Login
+def user_login(request):
+
+    if request.method == 'POST':
+        form = AuthenticationForm(
+            request,
+            data=request.POST
+        )
+
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+
+            messages.success(
+                request,
+                'Welcome back!'
+            )
+
+            return redirect('home')
+
+        else:
+            messages.error(
+                request,
+                'Invalid username or password.'
+            )
+
+    else:
+        form = AuthenticationForm()
+
+    return render(request, 'workshops/login.html', {
+        'form': form
+    })
+
+
+# User Logout
+def user_logout(request):
+
+    if request.method == 'POST':
+        logout(request)
+
+        messages.success(
+            request,
+            'You have been logged out successfully.'
+        )
+
+    return redirect('home')
